@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sehrli Yangi yil 2027</title>
+    <meta
+      name="description"
+      content="2027-yilgacha jonli hisoblagich, qorli tungi osmon, interaktiv archa, tilaklar, qor shari, Qorbobo va Qorqiz video pleyeri, musiqa pleyeri, sovg‘alar, tabriklar va qishki mini-o‘yin."
+    />
+    <meta property="og:title" content="Sehrli Yangi yil 2027" />
+    <meta
+      property="og:description"
+      content="2027-yilni sehrli qishki muhit, jonli hisoblagich, bezatiladigan archa va interaktiv o‘yinlar bilan qarshi oling."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#070c1e" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#hero" class="brand-wordmark">Sehrli 2027</a>
+
+        <nav class="site-nav" id="site-nav" aria-label="Asosiy bo‘limlar">
+          <a href="#hero" class="nav-link">Hisoblagich</a>
+          <a href="#archa" class="nav-link">Archa</a>
+          <a href="#tilaklar" class="nav-link">Tilaklar</a>
+          <a href="#video" class="nav-link">Video</a>
+          <a href="#oyin" class="nav-link">O‘yin</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#tabrik" class="btn btn-primary btn-sm">Tabrik yozish</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menu-toggle"
+            aria-label="Menyuni ochish"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-drawer" id="mobile-drawer" hidden>
+        <a href="#hero" class="drawer-link">Hisoblagich</a>
+        <a href="#archa" class="drawer-link">Archa</a>
+        <a href="#tilaklar" class="drawer-link">Tilaklar va qor shari</a>
+        <a href="#video" class="drawer-link">Qorbobo va Qorqiz</a>
+        <a href="#sovgalar" class="drawer-link">Sovg‘alar</a>
+        <a href="#tabrik" class="drawer-link">Tabrik yozish</a>
+        <a href="#oyin" class="drawer-link">Mini-o‘yin</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-section" id="hero">
+        <div class="container hero-container">
+          <p class="hero-kicker">Qishki ertak · Toshkent vaqti bilan</p>
+          <h1 class="hero-title">Sehrli Yangi yil 2027</h1>
+          <p class="hero-subtitle">
+            Yulduzli tungi osmon ostida 2027-yilni qarshi oling: archani bezang, osmonga tilak uchiring, sovg‘alarni oching va yaqinlaringizga tabrik qoldiring.
+          </p>
+
+          <div class="countdown-panel glass-panel" aria-live="polite">
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cd-days">00</span>
+                <span class="countdown-label">Kun</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cd-hours">00</span>
+                <span class="countdown-label">Soat</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cd-minutes">00</span>
+                <span class="countdown-label">Daqiqa</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-cell">
+                <span class="countdown-value" id="cd-seconds">00</span>
+                <span class="countdown-label">Soniya</span>
+              </div>
+            </div>
+
+            <div class="celebration-banner" id="celebration-banner" hidden>
+              <h2>Yangi 2027-yil muborak bo‘lsin!</h2>
+              <p>Xonadoningizga tinchlik, fayz-baraka va cheksiz quvonch tilaymiz.</p>
+            </div>
+
+            <div class="hero-controls">
+              <button type="button" class="btn btn-primary" id="btn-fireworks">
+                Salyut otish
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-celebrate-preview">
+                2027-yilni nishonlash
+              </button>
+              <div class="segmented-control" role="group" aria-label="Qor yog‘ishi tezligi">
+                <button type="button" class="seg-btn" data-snow="off">To‘xtatish</button>
+                <button type="button" class="seg-btn active" data-snow="normal">Mayin qor</button>
+                <button type="button" class="seg-btn" data-snow="heavy">Kuchli qor</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="music-dock glass-panel" id="musiqa" aria-label="Bayram musiqa pleyeri">
+            <div class="music-info">
+              <canvas id="audio-viz" width="64" height="36" aria-hidden="true"></canvas>
+              <div class="music-meta">
+                <span class="music-title" id="track-title">Qishki qo‘ng‘iroqlar</span>
+                <span class="music-artist" id="track-artist">Sehrli musiqa qutisi</span>
+              </div>
+            </div>
+
+            <div class="music-center">
+              <div class="music-buttons">
+                <button type="button" class="icon-btn" id="music-prev" aria-label="Oldingi kuy">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M6 6h2v12H6zm3.5 6 8.5 6V6z" />
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn icon-btn-play" id="music-play" aria-label="Musiqani ijro etish">
+                  <svg id="music-play-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </button>
+                <button type="button" class="icon-btn" id="music-next" aria-label="Keyingi kuy">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="music-timeline">
+                <span class="time-text" id="music-current">0:00</span>
+                <input
+                  type="range"
+                  id="music-progress"
+                  class="range-slider"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Kuy davomiyligi"
+                />
+                <span class="time-text" id="music-duration">0:32</span>
+              </div>
+            </div>
+
+            <div class="music-right">
+              <button type="button" class="icon-btn" id="music-mute" aria-label="Ovozni o‘chirish">
+                <svg id="music-vol-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+              </button>
+              <input
+                type="range"
+                id="music-volume"
+                class="range-slider volume-slider"
+                min="0"
+                max="1"
+                step="0.02"
+                value="0.55"
+                aria-label="Ovoz balandligi"
+              />
+              <label class="btn btn-ghost btn-xs file-label" for="music-upload">
+                Fayl
+              </label>
+              <input type="file" id="music-upload" accept="audio/*" hidden />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="archa">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-index">01 · Interaktiv ustaxona</span>
+            <h2 class="section-title">Yangi yil archasini bezang</h2>
+            <p class="section-desc">
+              Bezakni tanlab archa ustiga bosing, sudrab istagan joyga suring yoki o‘chirish uchun ustiga ikki marta bosing. Chiroqlar rangini o‘zgartirib, o‘z bayram muhitingizni yarating.
+            </p>
+          </div>
+
+          <div class="tree-layout">
+            <div class="tree-stage glass-panel" id="tree-stage" aria-label="Interaktiv Yangi yil archasi">
+              <div class="tree-stage-meta">
+                <span id="ornament-count">0 ta bezak</span>
+                <span aria-hidden="true">·</span>
+                <span id="selected-ornament-hint">Bezak tanlang va archaga bosing</span>
+              </div>
+
+              <div class="tree-canvas-wrap" id="tree-canvas-wrap">
+                <svg class="christmas-tree-svg" id="christmas-tree-svg" viewBox="0 0 480 560" role="img" aria-label="Bezatiladigan Yangi yil archasi">
+                  <defs>
+                    <linearGradient id="treeGrad1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#1b6b59" />
+                      <stop offset="55%" stop-color="#114d43" />
+                      <stop offset="100%" stop-color="#092d2a" />
+                    </linearGradient>
+                    <linearGradient id="treeGrad2" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#207a64" />
+                      <stop offset="55%" stop-color="#125548" />
+                      <stop offset="100%" stop-color="#0a322e" />
+                    </linearGradient>
+                    <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#3b2618" />
+                      <stop offset="50%" stop-color="#613d24" />
+                      <stop offset="100%" stop-color="#2d1b10" />
+                    </linearGradient>
+                    <radialGradient id="topStarGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#fff4bd" stop-opacity="0.95" />
+                      <stop offset="45%" stop-color="#f4c95d" stop-opacity="0.4" />
+                      <stop offset="100%" stop-color="#f4c95d" stop-opacity="0" />
+                    </radialGradient>
+                    <radialGradient id="floorGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#8be0ff" stop-opacity="0.28" />
+                      <stop offset="55%" stop-color="#6d5bd0" stop-opacity="0.12" />
+                      <stop offset="100%" stop-color="#060a18" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+
+                  <ellipse cx="240" cy="512" rx="195" ry="34" fill="url(#floorGlow)" />
+                  <ellipse cx="240" cy="514" rx="160" ry="18" fill="rgba(220,242,255,0.14)" />
+
+                  <rect x="216" y="458" width="48" height="58" rx="6" fill="url(#trunkGrad)" />
+                  <ellipse cx="240" cy="516" rx="34" ry="8" fill="rgba(0,0,0,0.4)" />
+
+                  <path d="M240 278 C180 356, 118 416, 62 466 C132 456, 184 480, 240 468 C296 480, 348 456, 418 466 C362 416, 300 356, 240 278 Z" fill="url(#treeGrad1)" stroke="rgba(165,243,252,0.14)" stroke-width="1" />
+                  <path d="M62 466 Q104 452 138 464 Q182 448 214 466 Q240 452 266 466 Q298 448 342 464 Q376 452 418 466" fill="none" stroke="rgba(224,245,255,0.22)" stroke-width="3" stroke-linecap="round" />
+
+                  <path d="M240 205 C190 272, 134 326, 88 370 C148 362, 192 384, 240 374 C288 384, 332 362, 392 370 C346 326, 290 272, 240 205 Z" fill="url(#treeGrad2)" stroke="rgba(165,243,252,0.16)" stroke-width="1" />
+                  <path d="M88 370 Q124 358 156 368 Q194 356 240 370 Q286 356 324 368 Q356 358 392 370" fill="none" stroke="rgba(224,245,255,0.24)" stroke-width="2.5" stroke-linecap="round" />
+
+                  <path d="M240 132 C200 190, 152 238, 118 278 C166 270, 200 288, 240 280 C280 288, 314 270, 362 278 C328 238, 280 190, 240 132 Z" fill="url(#treeGrad1)" stroke="rgba(165,243,252,0.18)" stroke-width="1" />
+                  <path d="M118 278 Q152 268 184 276 Q216 266 240 278 Q264 266 296 276 Q328 268 362 278" fill="none" stroke="rgba(224,245,255,0.26)" stroke-width="2.5" stroke-linecap="round" />
+
+                  <path d="M240 68 C212 116, 178 158, 152 192 C188 186, 212 200, 240 194 C268 200, 292 186, 328 192 C302 158, 268 116, 240 68 Z" fill="url(#treeGrad2)" stroke="rgba(165,243,252,0.22)" stroke-width="1" />
+
+                  <g id="garland-wire" fill="none" stroke="rgba(20, 34, 48, 0.72)" stroke-width="2">
+                    <path d="M196 142 Q240 176 284 142" />
+                    <path d="M158 228 Q240 278 322 228" />
+                    <path d="M126 320 Q240 384 354 320" />
+                    <path d="M92 414 Q240 484 388 414" />
+                  </g>
+
+                  <g id="tree-lights-layer"></g>
+
+                  <g class="tree-top-star" id="tree-top-star">
+                    <circle cx="240" cy="56" r="44" fill="url(#topStarGlow)" />
+                    <polygon
+                      points="240,22 249,44 272,46 254,61 260,84 240,71 220,84 226,61 208,46 231,44"
+                      fill="#ffd97d"
+                      stroke="#fff4c8"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </svg>
+
+                <div class="ornaments-layer" id="ornaments-layer" aria-label="Qo‘yilgan bezaklar qatlami"></div>
+              </div>
+            </div>
+
+            <div class="tree-controls glass-panel">
+              <div class="control-block">
+                <h3 class="control-heading">Bezaklar palitrasi</h3>
+                <div class="ornament-palette" id="ornament-palette"></div>
+              </div>
+
+              <div class="control-block">
+                <div class="control-row-between">
+                  <h3 class="control-heading">Archa chiroqlari</h3>
+                  <button type="button" class="btn btn-ghost btn-xs" id="toggle-lights" aria-pressed="true">
+                    Yoqilgan
+                  </button>
+                </div>
+                <div class="light-modes" id="light-modes" role="group" aria-label="Chiroq ranglari">
+                  <button type="button" class="mode-btn active" data-mode="gold">Oltin</button>
+                  <button type="button" class="mode-btn" data-mode="rainbow">Kamalak</button>
+                  <button type="button" class="mode-btn" data-mode="ice">Muzrang</button>
+                  <button type="button" class="mode-btn" data-mode="festival">Bayramona</button>
+                </div>
+              </div>
+
+              <div class="control-block">
+                <h3 class="control-heading">Tezkor amallar</h3>
+                <div class="tree-actions-grid">
+                  <button type="button" class="btn btn-primary" id="btn-auto-decorate">
+                    Chiroyli bezatish
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="btn-delete-selected" disabled>
+                    Tanlanganni o‘chirish
+                  </button>
+                  <button type="button" class="btn btn-ghost" id="btn-clear-tree">
+                    Hammasini tozalash
+                  </button>
+                </div>
+                <p class="helper-text">
+                  Bezaklaringiz brauzerda avtomatik saqlanadi. Biror bezakni siljitish uchun uni bosib sudrang, o‘chirish uchun esa ikki marta bosing.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tilaklar">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-index">02 · Sehrli lahzalar</span>
+            <h2 class="section-title">Osmonga uchadigan tilaklar va qor shari</h2>
+            <p class="section-desc">
+              Eng ezgu niyatingizni yozing va yulduzli osmonga uchiring, yoki sehrli qor sharini silkitib, 2027-yil uchun iliq bashorat oling.
+            </p>
+          </div>
+
+          <div class="wishes-grid">
+            <div class="wish-card glass-panel">
+              <h3 class="card-heading">Tilak uchirish</h3>
+              <form id="wish-form" class="wish-form" novalidate>
+                <div class="form-field">
+                  <label for="wish-author">Ismingiz (ixtiyoriy)</label>
+                  <input
+                    type="text"
+                    id="wish-author"
+                    maxlength="40"
+                    placeholder="Masalan: Azizbek"
+                  />
+                </div>
+                <div class="form-field">
+                  <label for="wish-text">2027-yil uchun tilagingiz</label>
+                  <textarea
+                    id="wish-text"
+                    rows="3"
+                    maxlength="160"
+                    placeholder="Masalan: Barchaga sog‘lik, baxt va ulkan muvaffaqiyatlar tilayman!"
+                    required
+                  ></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Tilakni osmonga uchirish
+                </button>
+              </form>
+
+              <div class="wish-list-wrap">
+                <div class="control-row-between">
+                  <h4 class="sub-heading">Osmon tilaklari</h4>
+                  <span class="muted-meta" id="wish-count">0 ta tilak</span>
+                </div>
+                <ul class="wish-list" id="wish-list" aria-live="polite"></ul>
+              </div>
+            </div>
+
+            <div class="globe-card glass-panel">
+              <div class="globe-header">
+                <h3 class="card-heading">Silkitiladigan qor shari</h3>
+                <span class="muted-meta">Silkitish uchun bosing yoki sudrang</span>
+              </div>
+
+              <div class="globe-stage">
+                <div class="snow-globe" id="snow-globe" role="button" tabindex="0" aria-label="Qor sharini silkitish">
+                  <div class="globe-glass">
+                    <canvas id="globe-canvas" width="280" height="280"></canvas>
+                    <div class="globe-reflection" aria-hidden="true"></div>
+                    <div class="globe-reflection-sm" aria-hidden="true"></div>
+                  </div>
+                  <div class="globe-base">
+                    <div class="globe-plaque">2027</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="globe-fortune" id="globe-fortune">
+                Sharni silkiting va 2027-yil sizga qanday yaxshiliklar keltirishini bilib oling.
+              </div>
+
+              <div class="globe-actions">
+                <button type="button" class="btn btn-primary" id="btn-shake-globe">
+                  Sharni silkitish
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="video">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-index">03 · Bayramona namoyish</span>
+            <h2 class="section-title">Qorbobo va Qorqiz tabrigi</h2>
+            <p class="section-desc">
+              Qorbobo va Qorqiz ishtirokidagi animatsiyali bayram videosini tomosha qiling yoki o‘zingizdagi video faylni yuklab, shu pleyerda ijro eting.
+            </p>
+          </div>
+
+          <div class="video-player-card glass-panel" id="video-player-card">
+            <div class="video-viewport" id="video-viewport">
+              <canvas id="story-canvas" width="960" height="540" aria-label="Qorbobo va Qorqiz animatsiyali sahna"></canvas>
+              <video id="custom-video" playsinline hidden></video>
+
+              <div class="video-overlay-caption" id="video-caption" aria-live="polite">
+                Qorbobo va Qorqiz sizni Sehrli 2027-yil bilan tabriklashga shoshilmoqda.
+              </div>
+
+              <button
+                type="button"
+                class="video-center-play"
+                id="video-center-play"
+                aria-label="Videoni boshlash"
+              >
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="video-controls">
+              <div class="video-progress-row">
+                <span class="time-text" id="video-current">0:00</span>
+                <input
+                  type="range"
+                  id="video-seek"
+                  class="range-slider"
+                  min="0"
+                  max="100"
+                  step="0.2"
+                  value="0"
+                  aria-label="Video vaqtini o‘zgartirish"
+                />
+                <span class="time-text" id="video-duration">0:30</span>
+              </div>
+
+              <div class="video-buttons-row">
+                <div class="video-btn-group">
+                  <button type="button" class="btn btn-primary btn-sm" id="video-play-btn">
+                    Ijro etish
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="video-rewind">
+                    -5 soniya
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="video-forward">
+                    +5 soniya
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="video-sound-btn" aria-pressed="true">
+                    Ovoz: Yoqilgan
+                  </button>
+                </div>
+
+                <div class="video-btn-group">
+                  <div class="segmented-control compact-seg" id="video-chapters" role="group" aria-label="Video boblari">
+                    <button type="button" class="seg-btn active" data-time="0">Kirish</button>
+                    <button type="button" class="seg-btn" data-time="10">Tabrik</button>
+                    <button type="button" class="seg-btn" data-time="20">Salyut</button>
+                  </div>
+                  <label class="btn btn-secondary btn-sm file-label" for="video-upload">
+                    Video yuklash
+                  </label>
+                  <input type="file" id="video-upload" accept="video/*" hidden />
+                  <button type="button" class="btn btn-ghost btn-sm" id="video-reset-story" hidden>
+                    Animatsiyaga qaytish
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="video-fullscreen">
+                    To‘liq ekran
+                  </button>
+                </div>
+              </div>
+
+              <div class="video-voice-bar" aria-label="Qorbobo va Qorqiz ovozli suhbati">
+                <div class="voice-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="speak-qorbobo">
+                    Qorbobo gapirsin
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="speak-qorqiz">
+                    Qorqiz gapirsin
+                  </button>
+                  <button type="button" class="btn btn-primary btn-sm" id="speak-both">
+                    Ikkovi suhbatlashsin
+                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="speak-stop" disabled>
+                    To‘xtatish
+                  </button>
+                </div>
+
+                <form class="custom-speak-row" id="custom-speak-form" novalidate>
+                  <input
+                    type="text"
+                    id="custom-speak-input"
+                    maxlength="140"
+                    placeholder="O‘z matningizni yozing — Qorbobo yoki Qorqiz aytib beradi..."
+                    aria-label="Aytish uchun matn"
+                  />
+                  <div class="custom-speak-btns">
+                    <button type="submit" class="btn btn-ghost btn-sm" data-speaker="qorbobo">
+                      Qorbobo aytsin
+                    </button>
+                    <button type="submit" class="btn btn-ghost btn-sm" data-speaker="qorqiz">
+                      Qorqiz aytsin
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sovgalar">
+        <div class="container">
+          <div class="section-head section-head-row">
+            <div>
+              <span class="section-index">04 · Kutilmagan syurprizlar</span>
+              <h2 class="section-title">Animatsiyali sovg‘alar</h2>
+              <p class="section-desc">
+                Har bir qutini bosib oching va ichiga yashirilgan 2027-yil tilagi hamda maxsus sertifikatni ko‘ring.
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-reset-gifts">
+              Sovg‘alarni qayta o‘rash
+            </button>
+          </div>
+
+          <div class="gifts-grid" id="gifts-grid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="tabrik">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-index">05 · Bayram otkritkasi</span>
+            <h2 class="section-title">Tabrik yozish va saqlash</h2>
+            <p class="section-desc">
+              Yaqinlaringizga chiroyli Yangi yil tabriknomasini yozing, saqlab qo‘ying, matnini nusxalang yoki tayyor rasm ko‘rinishida yuklab oling.
+            </p>
+          </div>
+
+          <div class="greeting-layout">
+            <form class="greeting-form glass-panel" id="greeting-form" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="gr-from">Kimdan</label>
+                  <input type="text" id="gr-from" maxlength="40" placeholder="Ismingiz" />
+                </div>
+                <div class="form-field">
+                  <label for="gr-to">Kimga</label>
+                  <input type="text" id="gr-to" maxlength="40" placeholder="Aziz insoningiz" />
+                </div>
+              </div>
+
+              <div class="form-field">
+                <div class="control-row-between">
+                  <label for="gr-message">Tabrik matni</label>
+                  <button type="button" class="btn-link" id="btn-template">Tayyor matn</button>
+                </div>
+                <textarea
+                  id="gr-message"
+                  rows="4"
+                  maxlength="280"
+                  placeholder="Yangi 2027-yil sizga sog‘lik, baxt, tinchlik va barcha ezgu orzularingizning ro‘yobini olib kelsin!"
+                  required
+                ></textarea>
+              </div>
+
+              <div class="form-field">
+                <span class="field-label">Otkritka uslubi</span>
+                <div class="theme-picker" id="theme-picker" role="group" aria-label="Otkritka ranglari">
+                  <button type="button" class="theme-btn active" data-theme="gold">Tungi oltin</button>
+                  <button type="button" class="theme-btn" data-theme="ice">Muzrang ertak</button>
+                  <button type="button" class="theme-btn" data-theme="violet">Binafsha sehr</button>
+                  <button type="button" class="theme-btn" data-theme="royal">Bayramona</button>
+                </div>
+              </div>
+
+              <div class="greeting-form-actions">
+                <button type="submit" class="btn btn-primary">Tabrikni saqlash</button>
+                <button type="button" class="btn btn-secondary" id="btn-download-card">Rasm qilib yuklash</button>
+                <button type="button" class="btn btn-ghost" id="btn-copy-card">Nusxa olish</button>
+              </div>
+            </form>
+
+            <div class="greeting-preview-col">
+              <div class="postcard postcard-gold" id="postcard-preview">
+                <div class="postcard-inner">
+                  <span class="postcard-kicker">Yangi 2027-yil muborak</span>
+                  <h3 class="postcard-to" id="preview-to">Aziz do‘stimga</h3>
+                  <p class="postcard-message" id="preview-message">
+                    Yangi 2027-yil sizga sog‘lik, baxt, tinchlik va barcha ezgu orzularingizning ro‘yobini olib kelsin!
+                  </p>
+                  <div class="postcard-footer">
+                    <span class="postcard-from" id="preview-from">Samimiy tilaklar bilan</span>
+                    <span class="postcard-year">2027</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="saved-greetings-wrap">
+            <div class="control-row-between">
+              <h3 class="card-heading">Saqlangan tabriklar</h3>
+              <span class="muted-meta" id="saved-count">0 ta tabrik</span>
+            </div>
+            <div class="saved-greetings-grid" id="saved-greetings-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="oyin">
+        <div class="container">
+          <div class="section-head">
+            <span class="section-index">06 · Qishki mini-o‘yin</span>
+            <h2 class="section-title">Yulduz ovchisi 2027</h2>
+            <p class="section-desc">
+              Osmondan tushayotgan oltin yulduzlar, muz kristallari va sovg‘alarni savatga yig‘ing. Qora muz parchalaridan ehtiyot bo‘ling. Boshqaruv: sichqoncha, barmoq yoki chap/o‘ng strelkalar.
+            </p>
+          </div>
+
+          <div class="game-shell glass-panel">
+            <div class="game-hud">
+              <div class="hud-item">
+                <span class="hud-label">Ball</span>
+                <span class="hud-value" id="game-score">0</span>
+              </div>
+              <div class="hud-item">
+                <span class="hud-label">Rekord</span>
+                <span class="hud-value" id="game-best">0</span>
+              </div>
+              <div class="hud-item">
+                <span class="hud-label">Kombo</span>
+                <span class="hud-value" id="game-combo">x1</span>
+              </div>
+              <div class="hud-item">
+                <span class="hud-label">Daraja</span>
+                <span class="hud-value" id="game-level">1</span>
+              </div>
+              <div class="hud-item">
+                <span class="hud-label">Jonlar</span>
+                <span class="hud-value" id="game-lives">3 / 3</span>
+              </div>
+              <div class="hud-actions">
+                <button type="button" class="btn btn-ghost btn-sm" id="game-pause-btn" disabled>
+                  Pauza
+                </button>
+              </div>
+            </div>
+
+            <div class="game-canvas-wrap" id="game-canvas-wrap">
+              <canvas id="game-canvas" width="900" height="460" aria-label="Yulduz ovchisi 2027 o‘yin maydoni"></canvas>
+
+              <div class="game-overlay" id="game-overlay">
+                <div class="game-overlay-card">
+                  <h3 id="game-overlay-title">Yulduz ovchisi 2027</h3>
+                  <p id="game-overlay-desc">
+                    Oltin yulduz: +10 · Sovg‘a: +15 · Muz kristali: +25 · Qora muz: -1 jon
+                  </p>
+                  <button type="button" class="btn btn-primary" id="game-start-btn">
+                    O‘yinni boshlash
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="game-touch-bar" aria-label="Telefon uchun boshqaruv tugmalari">
+              <button type="button" class="btn btn-secondary" id="game-left-btn">Chapga</button>
+              <button type="button" class="btn btn-secondary" id="game-right-btn">O‘ngga</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a href="#hero" class="brand-wordmark">Sehrli 2027</a>
+        <div class="footer-links">
+          <a href="#archa">Archa</a>
+          <a href="#tilaklar">Tilaklar</a>
+          <a href="#video">Video</a>
+          <a href="#tabrik">Tabrik</a>
+          <a href="#oyin">O‘yin</a>
+        </div>
+        <p class="footer-copy">© 2027 Sehrli Yangi yil. Barcha huquqlar himoyalangan.</p>
+      </div>
+    </footer>
+
+    <div class="gift-modal" id="gift-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gift-modal-title">
+      <div class="gift-modal-backdrop" id="gift-modal-backdrop"></div>
+      <div class="gift-modal-content glass-panel">
+        <button type="button" class="icon-btn gift-modal-close" id="gift-modal-close" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+
+        <div class="gift-modal-banner" id="gift-modal-banner">
+          <span class="gift-modal-kicker" id="gift-modal-label">Sovg‘a ochildi</span>
+        </div>
+
+        <div class="gift-modal-body">
+          <h3 class="gift-modal-title" id="gift-modal-title"></h3>
+          <p class="gift-modal-text" id="gift-modal-text"></p>
+          <div class="gift-modal-interactive" id="gift-modal-interactive"></div>
+          <div class="gift-modal-footer">
+            <button type="button" class="btn btn-secondary btn-sm" id="gift-modal-firework">
+              Salyut otish
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="gift-modal-done">
+              Yopish
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
